@@ -1,0 +1,13 @@
+dotnet run --project .\src\Howestprime.Movies.Main
+
+dotnet user-secrets init --project --project src/Howestprime.Movies.Main
+
+dotnet user-secrets set "Database:Username" "devtristan" --project src/Howestprime.Movies.Main
+
+dotnet user-secrets set "Database:Password" "devtristan" --project src/Howestprime.Movies.Main
+
+dotnet ef migrations add init -o Persistence/EntityFramework/Migrations/PostgreSQL --context DomainContextPostgres --project src/Howestprime.Movies.Infrastructure --startup-project src/Howestprime.Movies.Main --verbose
+
+https://virtserver.swaggerhub.com/howest-293/microservice-movies/1.0.0/
+
+dotnet ef migrations add updatedMovieEvents -o Persistence/EntityFramework/Migrations/PostgreSQL --context DomainContextPostgres --project src/Howestprime.Movies.Infrastructure --startup-project src/Howestprime.Movies.Main --verbose
